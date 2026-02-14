@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day Munchkin ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            position: relative;
+            animation: fadeIn 1.5s ease;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.6em;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            background-color: #ff4d6d;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #ff1e4d;
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #e6004c;
+            animation: pop 0.8s ease;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Photo Section */
+        .photos {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .photos img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Happy Valentine's Day, Munchkin ❤️</h1>
+        <p>
+            To my beautiful Munchkin,
+            <br><br>
+            You are one of the kindest souls I know, don't ever stop being kind. 
+            I wish you the best in life and beyond. 
+            Safe travels to Mams. 
+        </p>
+        <button onclick="startSurprise()">Click for a Surprise 💌</button>
+        <div id="secret" class="hidden-message">
+            I love you more than words can ever explain, Munchkin. 💕
+        </div>
+    </div>
+
+    <!-- Music Section -->
+    <audio id="bgMusic" loop>
+        <source src="Miguel - coffee (Official Audio).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Photo Section -->
+    <div class="photos">
+        <img src="photo1.HEIC" alt="Memory 1">
+        <img src="photo2.heic" alt="Memory 2">
+        <img src="photo3.HEIC" alt="Memory 3">
+    </div>
+
+    <script>
+        function startSurprise() {
+            // Reveal the secret message
+            document.getElementById("secret").style.display = "block";
+            // Play the music (works after user interaction)
+            const music = document.getElementById("bgMusic");
+            music.volume = 0.4; // optional softer volume
+            music.play();
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>
+
